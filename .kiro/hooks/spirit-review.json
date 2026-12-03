@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Review a spirit after it changes",
+      "description": "When a format handler changes, ask the agent to review it against the format-handlers steering checklist.",
+      "trigger": "PostFileSave",
+      "matcher": "src/formats/[a-z0-9-]+\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A format handler in src/formats was just modified. Review ONLY that file against .kiro/steering/format-handlers.md: (1) sniff() must never throw and must stay O(header); (2) every thrown error must be CorruptFileError with a sentence a non-programmer understands; (3) assertImageSize() is called before any pixel allocation; (4) regions cover header/palette/body with short labels; (5) the registry metadata (born, died, origin, causeOfDeath, epitaph, sample) is historically accurate; (6) the README format table still matches. Report concrete problems with line numbers and propose minimal fixes. Do not rewrite working code."
+      }
+    }
+  ]
+}

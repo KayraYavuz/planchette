@@ -1,0 +1,204 @@
+.altar {
+  position: relative;
+  padding: 1rem 0 2rem;
+}
+
+/* Candles either side of the board: the only ambient motion on the page. */
+.altar::before,
+.altar::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 207, 122, 0.16), transparent 65%);
+  pointer-events: none;
+  animation: flicker 3.2s ease-in-out infinite alternate;
+}
+
+.altar::before {
+  left: -8rem;
+}
+
+.altar::after {
+  right: -8rem;
+  animation-delay: -1.6s;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.75; transform: translateY(0) scale(1); }
+  40% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 0.85; transform: translateY(1px) scale(0.99); }
+}
+
+.board {
+  position: relative;
+  max-width: 62rem;
+  margin: 0 auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+  transition: filter 200ms;
+}
+
+.board.dragging {
+  filter: drop-shadow(0 0 28px rgba(255, 207, 122, 0.55)) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+}
+
+.board-surface {
+  position: relative;
+  aspect-ratio: 1000 / 640;
+}
+
+.board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.board-rule {
+  stroke: var(--gilt);
+  stroke-width: 3;
+  opacity: 0.75;
+}
+
+.board-rule.thin {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.board-ornament {
+  fill: none;
+  stroke: var(--gilt);
+  stroke-width: 3;
+  opacity: 0.85;
+}
+
+.board-ornament path {
+  fill: var(--gilt);
+  opacity: 0.9;
+}
+
+.board-glyph {
+  font-family: var(--font-display);
+  fill: var(--gilt);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(30, 12, 4, 0.6);
+  stroke-width: 2px;
+  transition: fill 300ms;
+}
+
+.board-glyph.lit {
+  fill: #fff4d6;
+  filter: drop-shadow(0 0 6px rgba(255, 207, 122, 0.95));
+}
+
+.board-word {
+  font-style: italic;
+}
+
+.board-prompt {
+  position: absolute;
+  top: 6%;
+  left: 24%;
+  right: 24%;
+  text-align: center;
+  transition: opacity 300ms;
+}
+
+.board.summoning .prompt-title,
+.board.summoning .prompt-sub,
+.board.summoning .button-primary {
+  opacity: 0.15;
+}
+
+.prompt-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, var(--step-2));
+  line-height: 1.1;
+  color: #f6e6c3;
+  margin: 0 auto 0.3rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.prompt-sub {
+  font-size: clamp(0.72rem, 1.3vw, var(--step--1));
+  color: #e9d3ad;
+  margin: 0 auto 0.6rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.prompt-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.skip {
+  background: rgba(20, 8, 4, 0.55);
+  color: var(--parchment);
+}
+
+.planchette {
+  position: absolute;
+  width: 11.5%;
+  aspect-ratio: 120 / 150;
+  transform: translate(-50%, -35%) rotate(var(--tilt, 0deg));
+  transition: left 420ms cubic-bezier(0.45, 0.05, 0.3, 1), top 420ms cubic-bezier(0.45, 0.05, 0.3, 1), transform 420ms ease;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+}
+
+.board.channelling .planchette {
+  filter: drop-shadow(0 0 14px rgba(207, 214, 234, 0.5)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+}
+
+.planchette-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.planchette-body {
+  fill: #e8d2a0;
+  stroke: #6b4a22;
+  stroke-width: 2;
+}
+
+.planchette-inlay {
+  fill: none;
+  stroke: #8a6a3a;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.planchette-ring {
+  fill: rgba(30, 14, 6, 0.25);
+  stroke: #6b4a22;
+  stroke-width: 5;
+}
+
+.planchette-foot {
+  fill: #6b4a22;
+}
+
+@media (max-width: 640px) {
+  .board-prompt {
+    position: static;
+    margin-top: 1rem;
+  }
+
+  .prompt-title {
+    color: var(--parchment);
+  }
+
+  .prompt-sub {
+    color: var(--text-dim);
+  }
+
+  .altar::before,
+  .altar::after {
+    display: none;
+  }
+}

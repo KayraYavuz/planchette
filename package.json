@@ -1,0 +1,40 @@
+{
+  "name": "planchette",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Planchette – a two-way séance for dead file formats: resurrect old files in the browser, or possess modern ones into dead machines.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "samples": "tsx scripts/make-samples.ts",
+    "samples:check": "tsx scripts/make-samples.ts --check",
+    "check:privacy": "node scripts/hooks/privacy-check.mjs",
+    "verify": "npm run typecheck && npm test && npm run samples:check && npm run check:privacy && vite build",
+    "planchette": "tsx tools/cli.ts",
+    "mcp": "tsx tools/mcp-server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/im-fell-english": "^5.3.0",
+    "@fontsource/spectral": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

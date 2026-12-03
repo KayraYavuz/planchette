@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the demo corpus in sync",
+      "description": "Encoders and the sample painter generate public/samples. If they change, verify the committed samples still match so judges always see what the code produces.",
+      "trigger": "PostFileSave",
+      "matcher": "(src/encoders/.*|scripts/(art|make-samples))\\.ts$",
+      "action": { "type": "command", "command": "npm run samples:check" },
+      "timeout": 120
+    }
+  ]
+}

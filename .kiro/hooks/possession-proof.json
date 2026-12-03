@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Prove every possession",
+      "description": "When a quantiser or possession target changes, re-run the possession properties (Spectrum clash, C64 cell budget, 1-bit MacPaint, CSV to dBase round trip) so no machine is ever handed an illegal file.",
+      "trigger": "PostFileSave",
+      "matcher": "src/possess/.*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run tests/possession.test.ts --reporter=dot" },
+      "timeout": 180
+    }
+  ]
+}

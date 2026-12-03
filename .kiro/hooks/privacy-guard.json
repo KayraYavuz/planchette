@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Privacy guard",
+      "description": "Planchette promises that files never leave the browser. After any write, fail loudly if a network API appears in src/core or src/formats.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/hooks/privacy-check.mjs" },
+      "timeout": 30
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+:root {
+  /* The séance table */
+  --velvet: #1c1020;
+  --velvet-deep: #120a15;
+  --velvet-raised: #2a1830;
+  /* The board */
+  --walnut: #5a2f18;
+  --walnut-dark: #3a1c0e;
+  --gilt: #d9b56a;
+  --gilt-dim: #a8874a;
+  /* Light */
+  --candle: #ffcf7a;
+  --mist: #cfd6ea;
+  --mist-dim: #9aa3bd;
+  /* Paper & ink */
+  --parchment: #ecdcb8;
+  --parchment-edge: #d3bd8e;
+  --ink: #2b1a10;
+  --oxblood: #c2413b;
+
+  --text: #eadfce;
+  --text-dim: #b9a9b6;
+
+  --font-display: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-terminal: 'VT323', 'Courier New', monospace;
+
+  /* Type scale (perfect fourth) */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.333rem;
+  --step-2: 1.777rem;
+  --step-3: 2.369rem;
+  --step-4: 3.157rem;
+  --step-5: 4.209rem;
+
+  --measure: 68ch;
+  --radius-card: 6px;
+  --focus: 0 0 0 3px var(--velvet), 0 0 0 5px var(--mist);
+
+  /* X-ray tones */
+  --tone-header: #e0b75e;
+  --tone-palette: #e07a9a;
+  --tone-body: #7fa8e0;
+  --tone-index: #8cc79a;
+  --tone-meta: #b69ae6;
+  --tone-text: #e8d8b0;
+  --tone-trailer: #8b8290;
+}

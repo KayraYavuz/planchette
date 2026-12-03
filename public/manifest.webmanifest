@@ -1,0 +1,10 @@
+{
+  "name": "Planchette",
+  "short_name": "Planchette",
+  "description": "Resurrect files trapped in dead formats, entirely in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1c1020",
+  "theme_color": "#1c1020",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

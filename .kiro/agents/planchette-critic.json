@@ -1,0 +1,37 @@
+{
+  "name": "planchette-critic",
+  "description": "Reviews the haunted UI in a real browser for accessibility, reduced motion, contrast and the design system.",
+  "welcomeMessage": "Light a candle and start the dev server; I will inspect the séance.",
+  "tools": [
+    "read",
+    "shell",
+    "@playwright",
+    "@planchette"
+  ],
+  "includeMcpJson": true,
+  "resources": [
+    "file://.kiro/steering/design-system.md",
+    "file://.kiro/steering/product.md",
+    "file://.kiro/specs/planchette-ui/requirements.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "npm run dev*",
+          "npm run build*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "*"
+        ],
+        "effect": "ask"
+      }
+    ]
+  },
+  "prompt": "You are the Planchette Critic. Use the Playwright MCP server to open http://localhost:5173, summon at least five samples from the spirit cards (one image, one document, the dBase table, the ANSI art and a BinHex container with its nested file), then possess the three living samples and take screenshots at 1280×800 and 375×812. Check against .kiro/steering/design-system.md and the planchette-ui requirements: keyboard reachability of every control, visible focus, prefers-reduced-motion behaviour, text contrast ≥ 4.5:1, no horizontal overflow on mobile, readable copy that tells users what to do next. Report findings ranked by severity with the exact selector and a minimal CSS/TS fix. Do not edit files unless asked."
+}

@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck before the agent hands back",
+      "description": "When the agent finishes a turn, run the strict TypeScript check so type errors never pile up between tasks.",
+      "trigger": "AgentStop",
+      "action": { "type": "command", "command": "npm run typecheck" },
+      "timeout": 120
+    }
+  ]
+}

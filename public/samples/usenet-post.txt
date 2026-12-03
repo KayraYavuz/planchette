@@ -1,0 +1,50 @@
+Path: crypt!spooky!ghost
+From: ghost@cryptkeeper.example (The Crypt Keeper)
+Newsgroups: alt.binaries.pictures.spooky
+Subject: tiny ghost for your Halloween BBS - ghost.pcx (1/1)
+Date: 31 Oct 1993 23:59:59 GMT
+Organization: The Haunted Mainframe
+Lines: 48
+
+Boo! Here is a little ghost I drew in a paint program for the
+Halloween menu on my BBS. Run it through uudecode and view it
+in your favourite PCX viewer.
+
+begin 644 ghost.pcx
+M"@4!`0`````_`#\`2`!(````````J@"J``"JJJH``*H`JJI5`*JJJE555555
+M_U7_557___]55?]5____5?___P`$"``!````````````````````````````
+M``````````````````````````````````````````````````#(_\(`#\+_
+MP?#$``_"_\'PQ``/PO_!\,(`R/_"``_"_\'PQ``/PO_!\,0`#\+_P?#"`,C_
+MP@`/PO_!\,0`#\+_P?#$``_"_\'PP@#(_\(`#\+_P?#$``_"_\'PQ``/PO_!
+M\,(`R/\`#\3_P?#"``_$_\'PP@`/Q/_!\`#(_P`/Q/_!\,(`#\3_P?#"``_$
+M_\'P`,C_``_$_\'PP@`/Q/_!\,(`#\3_P?``R/\`#\3_P?#"``_$_\'PP@`/
+MQ/_!\`#(_P#&_\(`QO_"`,;_`,C_`,;_P@#&_\(`QO\`R/\`QO_"`,;_P@#&
+M_P#(_P#&_\(`QO_"`,;_`,C_#\;_P?`/QO_!\`_&_\'PR/\/QO_!\`_&_\'P
+M#\;_P?#(_P_&_\'P#\;_P?`/QO_!\,C_#\;_P?`/QO_!\`_&_\'PPO\`PO\`
+MPO\/P?\`PO\`P?_!\`_!_P#"_P#!_\'P#\'_`,+_`,'_P?#"_P#"_P#"_P_!
+M_P#"_P#!_\'P#\'_`,+_`,'_P?`/P?\`PO\`P?_!\,+_`,+_`,+_#\'_`,+_
+M`,'_P?`/P?\`PO\`P?_!\`_!_P#"_P#!_\'PPO\`PO\`PO\/P?\`PO\`P?_!
+M\`_!_P#"_P#!_\'P#\'_`,+_`,'_P?#"_P#"_P#$_P#"_P#$_P#"_P#$_P#"
+M_P#"_\+_`,+_`,3_`,+_`,3_`,+_`,3_`,+_`,+_PO\`PO\`Q/\`PO\`Q/\`
+MPO\`Q/\`PO\`PO_"_P#"_P#$_P#"_P#$_P#"_P#$_P#"_P#"_\+_`,+_`,3_
+M`,+_`,3_`,+_`,3_`,+_`,+_PO\`PO\`Q/\`PO\`Q/\`PO\`Q/\`PO\`PO_"
+M_P#"_P#$_P#"_P#$_P#"_P#$_P#"_P#"_\+_`,+_`,3_`,+_`,3_`,+_`,3_
+M`,+_`,+_R?\`Q/\`T/_!\,G_`,3_`-#_P?#)_P#$_P#0_\'PR?\`Q/\`T/_!
+M\,/_P@#&_\(`QO_"`,;_P@#"_\'PP__"`,;_P@#&_\(`QO_"`,+_P?##_\(`
+MQO_"`,;_P@#&_\(`PO_!\,/_P@#&_\(`QO_"`,;_P@#"_\'PP__"`,;_P@#&
+M_\(`QO_"`,+_P?##_\(`QO_"`,;_P@#&_\(`PO_!\,/_P@#&_\(`QO_"`,;_
+MP@#"_\'PP__"`,;_P@#&_\(`QO_"`,+_P?##_\'P#\;_P?`/QO_!\`_&_\'P
+M#\+_`,/_P?`/QO_!\`_&_\'P#\;_P?`/PO\`P__!\`_&_\'P#\;_P?`/QO_!
+M\`_"_P##_\'P#\;_P?`/QO_!\`_&_\'P#\+_`-__`-__`-__`-__`-[_P?``
+MWO_!\`#>_\'P`-[_P?``WO_"`-[_P@#>_\(`WO_"`,G_#\'_#\'_P?##_P_!
+M_P_!_\'PP_\/P?\/P?_!\,'_`,G_#\'_#\'_P?##_P_!_P_!_\'PP_\/P?\/
+MP?_!\,'_`,G_#\'_#\'_P?##_P_!_P_!_\'PP_\/P?\/P?_!\,'_`,G_#\'_
+M#\'_P?##_P_!_P_!_\'PP_\/P?\/P?_!\,'_`,C_P?``P?``P?\`P@_!\`#!
+M\`#!_P#"#\'P`,'P`,'_``\`R/_!\`#!\`#!_P#"#\'P`,'P`,'_`,(/P?``
+MP?``P?\`#P#(_\'P`,'P`,'_`,(/P?``P?``P?\`P@_!\`#!\`#!_P`/`,C_
+AP?``P?``P?\`P@_!\`#!\`#!_P#"#\'P`,'P`,'_``\`
+`
+end
+
+-- 
+The Crypt Keeper  |  2400 baud from beyond the grave

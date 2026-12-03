@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run the séance tests after a decoder changes",
+      "description": "Any change to the engine, a decoder or an encoder re-runs the unit, golden and property-based tests so a broken spirit is caught immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "src/(core|formats|encoders)/.*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run --reporter=dot" },
+      "timeout": 180
+    }
+  ]
+}

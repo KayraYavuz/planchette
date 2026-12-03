@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the MCP server and CLI honest",
+      "description": "When the Node layer (PNG codec, conversion, CLI, MCP server) changes, re-run its tests, including a real MCP client that talks to the server over stdio.",
+      "trigger": "PostFileSave",
+      "matcher": "tools/.*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run tests/tools.test.ts tests/zip.test.ts --reporter=dot" },
+      "timeout": 180
+    }
+  ]
+}

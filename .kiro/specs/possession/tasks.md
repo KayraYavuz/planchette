@@ -1,0 +1,21 @@
+# Implementation plan: Possession
+
+- [x] 1. Quantisation toolkit in `src/possess/quantize.ts` (resize, distance, median cut, dithering)
+  - _Requirements: 2.1–2.6_
+- [x] 2. Image targets in `src/possess/images.ts`
+  - [x] 2.1 ZX Spectrum attribute-cell solver with ordered dithering
+  - [x] 2.2 C64 Koala multicolour cell solver
+  - [x] 2.3 Amiga HAM6 with median-cut base palette
+  - [x] 2.4 MacPaint with Atkinson dithering
+  - [x] 2.5 PCX VGA 256 with Floyd–Steinberg
+  - [x] 2.6 ANSI half-block art with SAUCE
+  - _Requirements: 2.1–2.6_
+- [x] 3. Text and table targets in `src/possess/text.ts`
+  - [x] 3.1 Markdown-lite runs → WordStar, Write, EBCDIC punched cards
+  - [x] 3.2 CSV parser, type inference and dBase field names
+  - _Requirements: 3.1, 3.2_
+- [x] 4. `classifyLiving()`, target registry and verified `possess()` in `src/possess/index.ts`
+  - _Requirements: 1.1, 1.2, 3.3, 4.1_
+- [x] 5. Property tests P1–P7 in `tests/possession.test.ts`
+- [x] 6. UI: ALIVE spelling, possession gallery, transmigration from resurrected images, open in séance
+  - _Requirements: 1.3, 2.7, 4.2, 4.3_

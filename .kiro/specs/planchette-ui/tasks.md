@@ -1,0 +1,25 @@
+# Implementation plan: The séance interface
+
+- [x] 1. Design tokens, fonts (self-hosted Fontsource) and base styles
+  - _Requirements: 4.1_
+- [x] 2. spirit board
+  - [x] 2.1 SVG board with arcs of letters, numbers, YES/NO, GOOD BYE, sun and moon
+  - [x] 2.2 Planchette spelling animation with skip and reduced-motion fallback
+  - [x] 2.3 Drag highlight and screen-reader announcement
+  - _Requirements: 1.1, 1.2, 2.1–2.5_
+- [x] 3. Result renderers and exports
+  - [x] 3.1 Image canvas with zoom and FLASH animation
+  - [x] 3.2 Document costumes (paper, phosphor, green-bar, terminal)
+  - [x] 3.3 Ledger with ghost-record toggle
+  - [x] 3.4 Index cards; ANSI canvas painter with exact block glyphs
+  - [x] 3.5 Container list with nested séance and breadcrumbs
+  - _Requirements: 3.1–3.5_
+- [x] 4. Death certificate and alternative spirits
+  - _Requirements: 3.6_
+- [x] 5. X-ray hex map
+  - _Requirements: 3.7_
+- [x] 6. Spirit cabinet cards with lazily decoded portraits, "Possess the living" and "How the séance works"
+  - _Requirements: 1.3_
+- [x] 7. Offline service worker and web manifest
+  - _Requirements: 4.2_
+- [ ]* 8. Stretch: paste-from-clipboard and multi-file séances (resurrect a whole floppy image)
