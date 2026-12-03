@@ -27,6 +27,7 @@ import { encodeXbm } from '../src/encoders/xbm';
 import { encodeZx, zxAttr } from '../src/encoders/zx-scr';
 import { EGA_PALETTE } from '../src/formats/pcx';
 import { BAT, GHOST, Raster, bayer, rng } from './art';
+import { decodePng } from '../tools/png';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'samples');
 const ascii = (s: string) => Uint8Array.from([...s].map((c) => c.charCodeAt(0) & 255));
@@ -764,6 +765,12 @@ const LIVING: Record<string, () => Uint8Array> = {
 };
 Object.assign(SAMPLES, LIVING);
 
+function samePixels(a: Uint8Array, b: Uint8Array): boolean {
+  const x = decodePng(a);
+  const y = decodePng(b);
+  return x.width === y.width && x.height === y.height && x.data.every((v, i) => v === y.data[i]);
+}
+
 const check = process.argv.includes('--check');
 mkdirSync(join(OUT, 'living'), { recursive: true });
 mkdirSync(OUT, { recursive: true });
@@ -778,7 +785,8 @@ for (const [name, make] of Object.entries(SAMPLES)) {
     } catch {
       current = null;
     }
-    const same = !!current && current.length === bytes.length && current.every((b, i) => b === bytes[i]);
+    // PNG bytes depend on the zlib build, so compare decoded pixels for PNGs and raw bytes otherwise.
+    const same = !!current && (name.endsWith('.png') ? samePixels(current, bytes) : current.length === bytes.length && current.every((b, i) => b === bytes[i]));
     if (!same) {
       stale++;
       console.error(`✗ ${name} is out of date – run npm run samples`);
