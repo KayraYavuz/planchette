@@ -4,7 +4,8 @@
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve, sep } from 'node:path';
+import { safeFileName } from '../src/core/filename';
 import { ansiToHtml, ansiToText, cardsToJson, cardsToText, tableToCsv, tableToJson, textToHtml, textToMarkdown } from '../src/core/exporters';
 import { holdPlanchette } from '../src/core/seance';
 import type { Bytes, Revived } from '../src/core/types';
@@ -29,7 +30,7 @@ export function walk(paths: string[]): string[] {
   return out;
 }
 
-const stem = (name: string) => basename(name).replace(/\.[^.]+$/, '') || 'file';
+const stem = (name: string) => safeFileName(basename(name)).replace(/\.[^.]+$/, '') || 'file';
 const utf8 = (s: string) => new TextEncoder().encode(s);
 
 export interface ExportFile {
@@ -94,8 +95,10 @@ export interface ManifestEntry {
 }
 
 function writeOut(dir: string, file: ExportFile): Output {
-  mkdirSync(dir, { recursive: true });
-  const path = join(dir, file.name);
+  const root = resolve(dir);
+  const path = resolve(root, safeFileName(file.name));
+  if (!path.startsWith(root + sep)) throw new Error(`Refusing to write ${file.name} outside ${root}.`);
+  mkdirSync(root, { recursive: true });
   writeFileSync(path, file.data);
   return { path, sha256: sha256(file.data), size: file.data.length };
 }

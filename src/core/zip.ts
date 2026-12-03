@@ -2,6 +2,7 @@
  * Minimal store-only ZIP writer (no compression) with CRC-32, for "take everything home".
  * Most outputs (PNG) are already compressed, so storing keeps the code tiny and fast.
  */
+import { safeRelativePath } from './filename';
 import type { Bytes } from './types';
 
 const CRC_TABLE = (() => {
@@ -40,7 +41,7 @@ export function zip(entries: ZipEntry[], when = new Date()): Uint8Array {
   let offset = 0;
   const used = new Set<string>();
   for (const e of entries) {
-    const clean = e.name.replace(/\\/g, '/').replace(/^\/+/, '') || 'file';
+    const clean = safeRelativePath(e.name);
     let name = clean;
     for (let n = 2; used.has(name); n++) name = clean.replace(/(\.[^./]+)?$/, `-${n}$1`);
     used.add(name);

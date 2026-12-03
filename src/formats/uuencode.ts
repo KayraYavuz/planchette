@@ -1,4 +1,5 @@
 import { CorruptFileError } from '../core/bytes';
+import { safeFileName } from '../core/filename';
 import type { Bytes, ContainerEntry, FormatHandler, Region, Resurrection } from '../core/types';
 
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -70,7 +71,7 @@ export const uuencode: FormatHandler = {
     let lastEnd = 0;
     while ((m = BEGIN.exec(text))) {
       const isB64 = !!m[1];
-      const name = m[3]!.replace(/^.*[\\/]/, '');
+      const name = safeFileName(m[3]!, 'buried-file');
       const startLine = m.index + m[0].length;
       const endMatch = (isB64 ? /^====\s*$/m : /^end\s*$/m).exec(text.slice(startLine));
       const blockEnd = endMatch ? startLine + endMatch.index + endMatch[0].length : text.length;

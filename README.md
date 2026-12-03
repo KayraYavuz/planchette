@@ -152,7 +152,7 @@ survive the trip into dBase with their types. Random noise, bit flips and trunca
 thrown at every decoder to prove it never crashes.
 
 ```bash
-npm test               # 90 unit, golden, property-based and MCP end-to-end tests
+npm test               # 92 unit, golden, property-based and MCP end-to-end tests
 npm run samples:check  # the committed corpus matches the encoders
 npm run check:privacy  # no network APIs in the decoding engine
 npm run verify         # all of the above + typecheck + build

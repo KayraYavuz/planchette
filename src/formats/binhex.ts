@@ -1,6 +1,7 @@
 import { ByteReader, CorruptFileError } from '../core/bytes';
 import { crc16xmodem } from '../core/codecs';
 import { decodeWith } from '../core/codepages';
+import { safeFileName } from '../core/filename';
 import type { Bytes, ContainerEntry, FormatHandler, Region, Resurrection } from '../core/types';
 
 export const BINHEX_ALPHABET = '!"#$%&\'()*+,-012345689@ABCDEFGHIJKLMNPQRSTUVXYZ[`abcdefhijklmpqr';
@@ -81,7 +82,8 @@ export const binhex: FormatHandler = {
     const r = new ByteReader(data);
     const nameLen = r.u8();
     if (nameLen < 1 || nameLen > 63) throw new CorruptFileError('The BinHex header has an impossible file-name length.');
-    const name = decodeWith('macintosh', r.slice(nameLen));
+    const rawName = decodeWith('macintosh', r.slice(nameLen));
+    const name = safeFileName(rawName, 'untitled');
     r.skip(1); // version
     const type = r.ascii(4);
     const creator = r.ascii(4);
@@ -113,7 +115,7 @@ export const binhex: FormatHandler = {
     return {
       revived: { kind: 'container', entries },
       meta: [
-        ['Mac file name', name],
+        ['Mac file name', rawName],
         ['Type / creator', `${type} / ${creator}`],
         ['Finder flags', `0x${flags.toString(16).padStart(4, '0')}`],
         ['Data fork', `${dataLen.toLocaleString('en-US')} bytes`],

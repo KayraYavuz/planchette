@@ -80,7 +80,7 @@ files, dead and living, are original art painted by a script.
   walking those pages.
 
 ### Accomplishments
-- 15 formats decoded, 11 possession targets, a CLI and an MCP server, and 90 tests. They include property tests and a real MCP client that talks to the server over stdio.
+- 15 formats decoded, 11 possession targets, a CLI and an MCP server, and 92 tests. They include property tests and a real MCP client that talks to the server over stdio.
 - The spooky effects do real work. The planchette is the progress indicator. The spirit cards'
   portraits are the real sample files, decoded live. The X-ray teaches how file formats work.
 - About 46 KB of gzipped JavaScript, and it works offline.
@@ -178,7 +178,7 @@ Local run: `npm install && npm run dev`. Tests: `npm test`.
 | 1:50–2:05 | Click **Hold a séance for it** on the Spectrum card: it resurrects, flashing | "Every possessed file is read back by our own decoders. These are real files." |
 | 2:05–2:15 | Drop a folder: the inventory fills, then "Take everything home" | "A whole box of floppies? Drop the folder. Everything comes home in one ZIP, with checksums." |
 | 2:15–2:35 | Kiro chat: "What is in haunts.dbf?" Kiro calls the Planchette MCP tool and reads the table | "And Kiro itself can now read dead files, through our own MCP server." |
-| 2:35–2:42 | `npm test` passing, then specs and hooks in Kiro | "Ninety tests, built spec-first with Kiro." |
+| 2:35–2:42 | `npm test` passing, then specs and hooks in Kiro | "Ninety-two tests, built spec-first with Kiro." |
 | 2:42–2:52 | Planchette on GOOD BYE | "Planchette. Speak with the files the future forgot." |
 
 Tips: record at 1080p, keep the cursor slow, use no copyrighted music, and do not show third-party

@@ -91,3 +91,36 @@ describe('robustness', () => {
     );
   });
 });
+
+describe('untrusted names from inside dead files', () => {
+  it('safeFileName never yields a path, a hidden file or an empty name', async () => {
+    const { safeFileName, safeRelativePath } = await import('../src/core/filename');
+    fc.assert(
+      fc.property(fc.string({ maxLength: 60 }), (name) => {
+        const safe = safeFileName(name);
+        expect(safe).not.toMatch(/[\\/:\x00-\x1f]/);
+        expect(safe.startsWith('.')).toBe(false);
+        expect(safe.length).toBeGreaterThan(0);
+        expect(safeRelativePath(name).split('/')).not.toContain('..');
+      }),
+      { numRuns: 500 },
+    );
+  });
+
+  it('a BinHex file named ../../escape.txt cannot write outside the output folder', async () => {
+    const { encodeBinHex } = await import('../src/encoders/binhex');
+    const { resurrectBytes } = await import('../tools/convert');
+    const { mkdtempSync, readdirSync, rmSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const parent = mkdtempSync(join(tmpdir(), 'planchette-escape-'));
+    const out = join(parent, 'out');
+    try {
+      const evil = new TextEncoder().encode(encodeBinHex('../../escape.txt', 'TEXT', 'ttxt', new TextEncoder().encode('boo')));
+      const entry = resurrectBytes(evil, 'evil.hqx', out);
+      expect(entry.buried?.[0]?.path.startsWith(out)).toBe(true);
+      expect(readdirSync(parent)).toEqual(['out']);
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  });
+});
