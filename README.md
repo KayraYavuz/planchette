@@ -17,7 +17,7 @@ both ways:
 Everything runs **in your browser**. Nothing is uploaded, and it keeps working offline.
 
 - **Live demo:** https://kayrayavuz.github.io/planchette/ <!-- update after the first deploy -->
-- **Demo video:** _add the YouTube link_
+- **Demo video:** https://youtu.be/ed-E-UmdBgU
 - **Kiroween 2026 category:** Resurrection
 
 ## Why

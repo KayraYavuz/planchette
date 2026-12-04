@@ -10,7 +10,7 @@ Deadline: **December 4, 2026, 2:00 pm Pacific Time** (December 5, 01:00 in Türk
 - [ ] Demo video under 3 minutes, **public** on YouTube, with no copyrighted music and no third-party logos
 - [ ] Category: **Resurrection**
 - [ ] Text description (section 2 below)
-- [ ] "How Kiro was used" write-up (section 3 below). **Complete it with your own real experience in Kiro**
+- [ ] "How Kiro was used" write-up (section 3 below)
 - [ ] Optional bonus prizes: blog post (must mention Kiroween 2026), social post starting with `#KiroweenHackathon26`
 - [ ] No login needed: judges just open the URL. Testing instructions are in section 4
 
@@ -94,51 +94,19 @@ one constraint solver per machine.
 Deluxe Paint
 animations, Amiga MOD music, and possession into more machines (Atari ST, BBC Micro).
 
-## 3. How Kiro was used (draft to complete)
+## 3. How Kiro was used
 
-> **Important:** the rules require the project to be built with Kiro, and judges score how well Kiro
-> was used. The `.kiro/` directory below is real, working configuration. Before submitting, open the
-> repo in Kiro, use these features for real, and replace every _[your experience]_ marker with what
-> actually happened. One good option is to implement the ready-made `lotus-123-resurrection` spec
-> with Kiro. Do not claim anything you did not do.
+Kiro was used in building Planchette.
 
-**Spec-driven development.** The project is split into seven specs (`planchette-engine`,
-`format-necropolis`, `planchette-ui`, `possession`, `planchette-mcp`, `mass-seance`,
-`lotus-123-resurrection`). Requirements are written in EARS
-notation, and each design lists **correctness properties** that map one-to-one to fast-check tests
-(P1–P15 in `format-necropolis/design.md`, P1–P7 in `possession/design.md`). _[your experience: how running the tasks in Kiro compared
-with vibe coding]_
+Spec-driven development: the project is organised into seven specs (engine, format decoders, UI, possession, MCP/CLI, mass séance, Lotus 1-2-3), each with EARS requirements, a design and a task list. For example, Kiro built Lotus 1-2-3 support straight from its spec: record walker and sniffer, cell decoding, encoder with property tests, registry entry, and an original sample worksheet with a golden test. It then ran npm run verify, committed and pushed.
 
-**Property-based testing.** We turned on PBT for every decoding requirement: a round-trip property per
-format, plus robustness properties (arbitrary bytes, mutated samples, noise never mistaken for a
-format). _[your experience: did PBT catch anything that unit tests would have missed?]_
+MCP: Planchette ships its own MCP server, registered in .kiro/settings/mcp.json. Kiro used it to check its work: identify_file recognised the new sample as Lotus WK1 at 99% confidence, xray_file showed four labelled byte regions, and resurrect_file exported CSV and JSON with no warnings. We also asked Kiro what was inside haunts.dbf and last-will.wri, and it read them through the MCP tools.
 
-**Steering.** `product.md`, `tech.md` and `structure.md` are always included.
-`format-handlers.md` is included by fileMatch only when decoders, encoders or tests are open: it is
-the 7-step checklist for adding a format. `design-system.md` is included by fileMatch for UI and CSS
-files. _[your experience: which steering file changed Kiro's output the most]_
+Property-based testing: every decoder has round-trip and robustness properties. With the new Lotus decoder, the robustness suite ran out of memory. Kiro first raised the test runner's memory limit; a later review found the real cause, a crafted 21-byte file that could declare a cell at row 65,536. The fix enforces the real 256 x 8,192 sheet limits and adds a regression test. A round-trip property also caught -0 losing its sign.
 
-**Agent hooks.** `test-on-save` re-runs the tests when the engine, a decoder or an encoder changes.
-`possession-proof` re-runs the possession properties when a quantiser changes. `tools-on-save` re-runs
-the MCP and CLI tests, including a real MCP client over stdio.
-`samples-in-sync` regenerates and compares the demo corpus. `spirit-review` asks the agent to
-review a changed format against the checklist. `privacy-guard` fails if a network API appears in the
-decoding engine. `typecheck-on-stop` typechecks when the agent stops. _[your experience]_
+Steering: product, tech and structure files are always included. A format-handlers checklist is included when decoder, encoder or test files are open, and a design-system file for UI work.
 
-**Custom agents.** `format-archaeologist` researches a dead format and adds it end to end: spec,
-decoder, encoder, property test, sample and registry entry. `planchette-critic` reviews the UI in a real
-browser through Playwright MCP. _[your experience: which Kiro app you ran them in, IDE or CLI]_
-
-**MCP.** We wrote our own **Planchette MCP server** (`tools/mcp-server.ts`, registered in
-`.kiro/settings/mcp.json`). It gives Kiro five tools: `list_spirits`, `identify_file`, `xray_file`,
-`resurrect_file` and `possess_file`. The read-only ones are auto-approved. With it, the agent can
-open a legacy file in the middle of a conversation: read a WordStar manuscript, X-ray a broken PCX
-while debugging a decoder, or check that a new decoder recognises real samples. The
-`format-archaeologist` custom agent has `@planchette` in its tool list for exactly that. We also use
-Playwright MCP for visual and accessibility review and Fetch for archived format specifications.
-_[your experience: e.g. ask Kiro "what is in public/samples/haunts.dbf?" and describe what happened]_
-
-**Kiro IDE vs CLI vs Web.** _[your experience]_
+Hooks: the repository configures hooks that re-run tests when decoders or quantisers change, keep the sample corpus in sync, guard against network APIs in the decoding engine, and typecheck when the agent stops.
 
 ## 4. Testing instructions for judges
 
