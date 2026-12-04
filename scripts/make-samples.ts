@@ -17,6 +17,7 @@ import { encodeDbf } from '../src/encoders/dbase';
 import { encodeIlbm, hamEncode } from '../src/encoders/iff-ilbm';
 import { encodeKoala } from '../src/encoders/koala';
 import { encodePunchedCards } from '../src/encoders/legacy-text';
+import { encodeWk1 } from '../src/encoders/lotus-wk1';
 import { encodeMacPaint } from '../src/encoders/macpaint';
 import { encodeNetpbm } from '../src/encoders/netpbm';
 import { encodePcx } from '../src/encoders/pcx';
@@ -650,6 +651,57 @@ function cobolDeck(): Uint8Array {
   return encodePunchedCards(src.map((l) => l.padEnd(72) + 'GRAVEYRD'));
 }
 
+/* ------------------------------------------------------------------ Lotus 1-2-3 */
+
+function ledgerOfTheDead(): Uint8Array {
+  // A spooky accountant's ledger of defunct technology spirits.
+  // Row 0: title header
+  // Row 1: column headers
+  // Rows 2–13: one spirit per row
+  // Row 15: totals (FRIGHT average stored as a cached formula value)
+
+  return encodeWk1({
+    cells: [
+      // ── Title ─────────────────────────────────────────────────────────────
+      { col: 0, row: 0, value: 'LEDGER OF THE DEAD', alignment: 'centre' },
+      { col: 0, row: 1, value: 'Kiroween Annual Accounts - Spirits Division', alignment: 'left' },
+
+      // ── Column headers ────────────────────────────────────────────────────
+      { col: 0, row: 3, value: 'SPIRIT',           alignment: 'left' },
+      { col: 1, row: 3, value: 'BORN',             alignment: 'right' },
+      { col: 2, row: 3, value: 'DIED',             alignment: 'right' },
+      { col: 3, row: 3, value: 'HAUNT',            alignment: 'left' },
+      { col: 4, row: 3, value: 'FRIGHT (1-10)',    alignment: 'right' },
+      { col: 5, row: 3, value: 'FRIENDLY',         alignment: 'left' },
+
+      // ── Data rows ─────────────────────────────────────────────────────────
+      { col: 0, row: 4,  value: 'Punched Card'          }, { col: 1, row: 4,  value: 1890 }, { col: 2, row: 4,  value: 1984 }, { col: 3, row: 4,  value: 'Mainframe basement'    }, { col: 4, row: 4,  value: 6 }, { col: 5, row: 4,  value: 'Y' },
+      { col: 0, row: 5,  value: 'Teletype'               }, { col: 1, row: 5,  value: 1906 }, { col: 2, row: 5,  value: 1980 }, { col: 3, row: 5,  value: 'Newsrooms'              }, { col: 4, row: 5,  value: 9 }, { col: 5, row: 5,  value: 'N' },
+      { col: 0, row: 6,  value: 'Magnetic Core Memory'   }, { col: 1, row: 6,  value: 1953 }, { col: 2, row: 6,  value: 1975 }, { col: 3, row: 6,  value: 'Minicomputer cabinets'  }, { col: 4, row: 6,  value: 4 }, { col: 5, row: 6,  value: 'Y' },
+      { col: 0, row: 7,  value: 'Floppy Disk 8-inch'     }, { col: 1, row: 7,  value: 1971 }, { col: 2, row: 7,  value: 1986 }, { col: 3, row: 7,  value: 'Word processing pools'  }, { col: 4, row: 7,  value: 5 }, { col: 5, row: 7,  value: 'Y' },
+      { col: 0, row: 8,  value: 'Acoustic Coupler'       }, { col: 1, row: 8,  value: 1966 }, { col: 2, row: 8,  value: 1989 }, { col: 3, row: 8,  value: 'Payphones at midnight'  }, { col: 4, row: 8,  value: 8 }, { col: 5, row: 8,  value: 'N' },
+      { col: 0, row: 9,  value: 'Cassette Data Tape'     }, { col: 1, row: 9,  value: 1975 }, { col: 2, row: 9,  value: 1990 }, { col: 3, row: 9,  value: 'Home computer desks'    }, { col: 4, row: 9,  value: 6 }, { col: 5, row: 9,  value: 'N' },
+      { col: 0, row: 10, value: 'Floppy Disk 5.25-inch'  }, { col: 1, row: 10, value: 1976 }, { col: 2, row: 10, value: 1994 }, { col: 3, row: 10, value: 'School computer labs'   }, { col: 4, row: 10, value: 7 }, { col: 5, row: 10, value: 'Y' },
+      { col: 0, row: 11, value: 'Dial-up Modem'          }, { col: 1, row: 11, value: 1979 }, { col: 2, row: 11, value: 2006 }, { col: 3, row: 11, value: 'Phone lines after 6pm'  }, { col: 4, row: 11, value: 9 }, { col: 5, row: 11, value: 'N' },
+      { col: 0, row: 12, value: 'Dot Matrix Printer'     }, { col: 1, row: 12, value: 1968 }, { col: 2, row: 12, value: 2001 }, { col: 3, row: 12, value: 'Accounting offices'     }, { col: 4, row: 12, value: 6 }, { col: 5, row: 12, value: 'N' },
+      { col: 0, row: 13, value: 'CRT Monitor'            }, { col: 1, row: 13, value: 1952 }, { col: 2, row: 13, value: 2008 }, { col: 3, row: 13, value: 'Curbside on trash day'  }, { col: 4, row: 13, value: 7 }, { col: 5, row: 13, value: 'Y' },
+      { col: 0, row: 14, value: 'Bubble Memory'          }, { col: 1, row: 14, value: 1970 }, { col: 2, row: 14, value: 1985 }, { col: 3, row: 14, value: 'Rugged field terminals' }, { col: 4, row: 14, value: 4 }, { col: 5, row: 14, value: 'Y' },
+      { col: 0, row: 15, value: 'The Y2K Bug'            }, { col: 1, row: 15, value: 1960 }, { col: 2, row: 15, value: 2000 }, { col: 3, row: 15, value: 'Every COBOL program'    }, { col: 4, row: 15, value: 10}, { col: 5, row: 15, value: 'N' },
+
+      // ── Summary row ───────────────────────────────────────────────────────
+      { col: 0, row: 17, value: 'TOTAL SPIRITS',  alignment: 'right' },
+      { col: 1, row: 17, value: 12 },
+      { col: 3, row: 17, value: 'AVG FRIGHT',    alignment: 'right' },
+      // Cached formula result: (6+9+4+5+8+6+7+9+6+7+4+10)/12 = 7.583…
+      { col: 4, row: 17, value: 7.583333333333333 },
+
+      // ── Footer ────────────────────────────────────────────────────────────
+      { col: 0, row: 19, value: 'Filed by: The Planchette Accounting Department', alignment: 'left' },
+      { col: 0, row: 20, value: 'Date: 31 Oct 1985  --  DO NOT FOLD, SPINDLE OR MUTILATE', alignment: 'left' },
+    ],
+  });
+}
+
 /* ------------------------------------------------------------------ Living samples (for possession) */
 
 /** Minimal truecolour PNG writer (Node only). */
@@ -756,6 +808,7 @@ const SAMPLES: Record<string, () => Uint8Array> = {
   'usenet-post.txt': usenetPost,
   'haunted.hqx': hauntedHqx,
   'graveyrd.cbl': cobolDeck,
+  'ledger-of-the-dead.wk1': ledgerOfTheDead,
 };
 
 const LIVING: Record<string, () => Uint8Array> = {

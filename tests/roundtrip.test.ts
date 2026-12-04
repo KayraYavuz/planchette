@@ -5,6 +5,8 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { RGB } from '../src/core/bytes';
+import { encodeWk1 } from '../src/encoders/lotus-wk1';
+import { lotusWk1 } from '../src/formats/lotus-wk1';
 import type { TextRun } from '../src/core/types';
 import { encodeAnsi } from '../src/encoders/ansi';
 import { encodeBinHex } from '../src/encoders/binhex';
@@ -303,6 +305,76 @@ describe('document formats round-trip', () => {
       }),
       { numRuns: 60 },
     );
+  });
+});
+
+describe('Lotus 1-2-3 WK1 round-trip', () => {
+  it('P1: a random sparse grid of integers, doubles and labels survives encode → decode', () => {
+    const colArb = fc.integer({ min: 0, max: 15 });
+    const rowArb = fc.integer({ min: 0, max: 15 });
+    const valueArb = fc.oneof(
+      fc.integer({ min: -32768, max: 32767 }),
+      fc.double({ noNaN: true, noDefaultInfinity: true, min: -1e12, max: 1e12 }),
+      fc.string({ unit: fc.constantFrom(...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '), minLength: 1, maxLength: 20 }),
+    );
+    fc.assert(
+      fc.property(
+        fc.array(fc.record({ col: colArb, row: rowArb, value: valueArb }), { minLength: 1, maxLength: 30 }),
+        (rawCells) => {
+          // Deduplicate: last writer wins, same as spreadsheet semantics
+          const seen = new Map<string, typeof rawCells[0]>();
+          for (const c of rawCells) seen.set(`${c.col}:${c.row}`, c);
+          const cells = [...seen.values()];
+          const file = encodeWk1({ cells });
+          expect(lotusWk1.sniff(file, {})).toBeGreaterThanOrEqual(0.95);
+          const result = lotusWk1.decode(file, {}).revived;
+          if (result.kind !== 'table') throw new Error('expected table');
+          for (const cell of cells) {
+            const v = result.rows[cell.row]?.[cell.col] ?? null;
+            if (typeof cell.value === 'number') {
+              if (Number.isInteger(cell.value) && !Object.is(cell.value, -0) && cell.value >= -32768 && cell.value <= 32767) {
+                expect(v).toBe(cell.value);
+              } else {
+                // IEEE doubles may have tiny rounding differences from DataView round-trip
+                expect(typeof v).toBe('number');
+                expect(Math.abs((v as number) - cell.value)).toBeLessThanOrEqual(Math.abs(cell.value) * 1e-12 + 1e-15);
+              }
+            } else {
+              expect(v).toBe(cell.value);
+            }
+          }
+        },
+      ),
+      { numRuns: 100 },
+    );
+  });
+
+  it('P2: FORMULA records always surface their cached numeric result', () => {
+    // Build a file manually with a FORMULA record (opcode 0x10) and verify the decoder
+    // returns the cached double, not null.
+    const col = 2;
+    const row = 3;
+    const cachedValue = 42.5;
+
+    // Build FORMULA record by hand: opcode 0x0010, body = fmt u8, col u16, row u16, ieee64, flen u16, (empty formula)
+    const body = new ArrayBuffer(5 + 8 + 2); // prefix + double + formula-length
+    const dv = new DataView(body);
+    dv.setUint8(0, 0xff);        // format byte
+    dv.setUint16(1, col, true);  // col
+    dv.setUint16(3, row, true);  // row
+    dv.setFloat64(5, cachedValue, true); // cached result
+    dv.setUint16(13, 0, true);   // formula length 0
+
+    // Minimal WK1: BOF + FORMULA + EOF
+    const bof = new Uint8Array([0x00, 0x00, 0x02, 0x00, 0x04, 0x04]);
+    const fmla = new Uint8Array([0x10, 0x00, 15, 0x00, ...new Uint8Array(body)]);
+    const eof  = new Uint8Array([0x01, 0x00, 0x00, 0x00]);
+    const file = new Uint8Array([...bof, ...fmla, ...eof]);
+
+    expect(lotusWk1.sniff(file, {})).toBeGreaterThanOrEqual(0.95);
+    const result = lotusWk1.decode(file, {}).revived;
+    if (result.kind !== 'table') throw new Error('expected table');
+    expect(result.rows[row]?.[col]).toBe(cachedValue);
   });
 });
 

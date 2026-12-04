@@ -35,7 +35,7 @@ Plus, and they want to see how those machines' limits shaped the art of their ti
 ## What it does
 
 **Resurrection (dead → living)**
-- **Identifies files by content, not extension.** Fifteen decoders score the first bytes for magic
+- **Identifies files by content, not extension.** Sixteen decoders score the first bytes for magic
   numbers and plausible structure. The most confident one decodes the file, and if it fails the next
   one tries. You can also ask a specific spirit directly.
 - **A spirit board that doubles as the drop zone.** The planchette spells the detected format, then
@@ -79,6 +79,7 @@ machines ("transmigration"): for example, a C64 picture redrawn for the ZX Spect
 | --- | --- | --- |
 | Text in a lost encoding | 1963– | EBCDIC (CP037) incl. 80-column punched-card decks, Mac OS Roman, CP437 |
 | WordStar | 1978–1999 | High-bit word ends, soft returns, ^B ^S ^Y ^X toggles, dot commands, WS5 header |
+| Lotus 1-2-3 (.WK1 / .WKS) | 1983–2013 | BOF/RANGE/INTEGER/NUMBER/LABEL/FORMULA records, cached formula results, label alignment |
 | dBase / FoxPro (.DBF) | 1980–2000 | C N F L D I B Y M G fields, CP437/ANSI, deleted "ghost" records |
 | uuencode | 1980–2000 | `begin` / `begin-base64` blocks inside any text |
 | ANSI art (BBS) | 1981–1997 | ANSI.SYS cursor + SGR emulation, CP437, SAUCE, iCE colours |
@@ -152,7 +153,7 @@ survive the trip into dBase with their types. Random noise, bit flips and trunca
 thrown at every decoder to prove it never crashes.
 
 ```bash
-npm test               # 92 unit, golden, property-based and MCP end-to-end tests
+npm test               # 98 unit, golden, property-based and MCP end-to-end tests
 npm run samples:check  # the committed corpus matches the encoders
 npm run check:privacy  # no network APIs in the decoding engine
 npm run verify         # all of the above + typecheck + build

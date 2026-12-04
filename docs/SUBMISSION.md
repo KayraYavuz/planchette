@@ -29,7 +29,7 @@ both ways.
 **Raise the dead.** Lay an old file on the spirit board. The planchette spells out what it is (PCX,
 MACPAINT, ILBM, DBASE, EBCDIC…), then Planchette decodes it entirely in your browser into PNG, CSV,
 HTML, Markdown or text.
-- 15 dead formats: MacPaint, PCX, Amiga IFF (HAM6/HAM8, Extra Half-Brite), ZX Spectrum with animated
+- 16 dead formats: Lotus 1-2-3, MacPaint, PCX, Amiga IFF (HAM6/HAM8, Extra Half-Brite), ZX Spectrum with animated
   FLASH, Koala Painter, Netpbm, XBM, Microsoft Write, WordStar, Windows Cardfile, dBase/FoxPro, ANSI
   art with SAUCE, uuencode, BinHex 4.0, and EBCDIC / Mac Roman / CP437 text.
 - Identification by content, with fallback between decoders.
@@ -80,7 +80,7 @@ files, dead and living, are original art painted by a script.
   walking those pages.
 
 ### Accomplishments
-- 15 formats decoded, 11 possession targets, a CLI and an MCP server, and 92 tests. They include property tests and a real MCP client that talks to the server over stdio.
+- 16 formats decoded, 11 possession targets, a CLI and an MCP server, and 98 tests. They include property tests and a real MCP client that talks to the server over stdio.
 - The spooky effects do real work. The planchette is the progress indicator. The spirit cards'
   portraits are the real sample files, decoded live. The X-ray teaches how file formats work.
 - About 46 KB of gzipped JavaScript, and it works offline.
@@ -91,7 +91,7 @@ reverse séance cost very little: possession is mostly the encoders we already h
 one constraint solver per machine.
 
 ### What's next
-Lotus 1-2-3 worksheets (spec already written in `.kiro/specs/lotus-123-resurrection`), Deluxe Paint
+Deluxe Paint
 animations, Amiga MOD music, and possession into more machines (Atari ST, BBC Micro).
 
 ## 3. How Kiro was used (draft to complete)

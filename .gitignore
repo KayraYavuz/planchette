@@ -5,3 +5,8 @@ coverage/
 *.log
 .vite/
 demo-video/
+
+# Exports written next to files by the Planchette MCP server and CLI
+*.planchette/
+*.possessed/
+planchette-out/

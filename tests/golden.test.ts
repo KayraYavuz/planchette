@@ -60,6 +60,20 @@ describe('demo corpus', () => {
     expect(r.rows[13]).toEqual(['Fax Machine', 1964, null, 'Medical offices', 3, null, 'Refuses to die.']);
   });
 
+  it('the Lotus 1-2-3 sample is a table with the ledger header and numeric cells', () => {
+    const out = summon('ledger-of-the-dead.wk1');
+    expect(out.handler.id).toBe('lotus-wk1');
+    const r = out.result.revived;
+    if (r.kind !== 'table') throw new Error('not a table');
+    // Column A (index 0) of row 0 should be the title
+    expect(r.rows[0]?.[0]).toBe('LEDGER OF THE DEAD');
+    // FRIGHT values in column E (index 4) rows 4–15 should be numbers
+    const frightValues = [6, 9, 4, 5, 8, 6, 7, 9, 6, 7, 4, 10];
+    frightValues.forEach((v, i) => expect(r.rows[4 + i]?.[4]).toBe(v));
+    // Summary row: total spirits = 12
+    expect(r.rows[17]?.[1]).toBe(12);
+  });
+
   it('documents keep their formatting', () => {
     const will = summon('last-will.wri').result.revived;
     expect(will.kind === 'text' && will.runs?.some((r) => r.bold && r.underline)).toBe(true);

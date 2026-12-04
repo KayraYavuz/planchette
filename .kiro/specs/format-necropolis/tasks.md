@@ -35,7 +35,7 @@
   - [x] 6.2 Golden tests in `tests/golden.test.ts`; `npm run samples:check` keeps the corpus in sync
 
 - [ ]* 7. More spirits for the next full moon
-  - [ ]* 7.1 Lotus 1-2-3 WK1 worksheets (see `.kiro/specs/lotus-123-resurrection`)
+  - [x] 7.1 Lotus 1-2-3 WK1 worksheets (see `.kiro/specs/lotus-123-resurrection`)
   - [ ]* 7.2 Deluxe Paint ANIM (IFF ANIM op-5 deltas)
   - [ ]* 7.3 WordPerfect 5.1 documents
   - [ ]* 7.4 Amiga ProTracker MOD music, rendered to WAV

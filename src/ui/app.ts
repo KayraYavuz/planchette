@@ -42,6 +42,7 @@ function spellingFor(outcome: PlanchetteOutcome): string {
       ansi: 'ANSI',
       uuencode: 'UUENCODE',
       binhex: 'BINHEX',
+      'lotus-wk1': 'LOTUS',
     }[handler.id] ?? handler.id.toUpperCase()
   );
 }
@@ -471,7 +472,7 @@ function buildRitual(): HTMLElement {
     h(
       'ol',
       null,
-      h('li', null, h('h3', null, 'Every spirit is asked'), h('p', null, 'Fifteen decoders look at the first bytes for magic numbers and plausible structure, and each says how sure it is. File names only break ties. If nobody answers and the file is a modern one, the planchette spells ALIVE.')),
+      h('li', null, h('h3', null, 'Every spirit is asked'), h('p', null, 'Sixteen decoders look at the first bytes for magic numbers and plausible structure, and each says how sure it is. File names only break ties. If nobody answers and the file is a modern one, the planchette spells ALIVE.')),
       h('li', null, h('h3', null, 'The body is read'), h('p', null, 'The most confident decoder unpacks the bytes: PackBits runs, Amiga bitplanes, Spectrum screen thirds, EBCDIC punched cards. If it fails, the next spirit tries.')),
       h('li', null, h('h3', null, 'It crosses over'), h('p', null, 'Dead files come back as PNG, CSV, HTML or text, with a death certificate and an X-ray of the bytes. Living files cross the other way, into dead formats, and are read back to prove they are real.')),
     ),

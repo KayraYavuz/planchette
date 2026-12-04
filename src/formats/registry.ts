@@ -6,6 +6,7 @@ import { dbase } from './dbase';
 import { iffIlbm } from './iff-ilbm';
 import { koala } from './koala';
 import { legacyText } from './legacy-text';
+import { lotusWk1 } from './lotus-wk1';
 import { macpaint } from './macpaint';
 import { netpbm } from './netpbm';
 import { pcx } from './pcx';
@@ -32,6 +33,7 @@ export const HANDLERS: readonly FormatHandler[] = [
   binhex,
   xbm,
   netpbm,
+  lotusWk1,
 ].sort((a, b) => a.born - b.born || a.name.localeCompare(b.name));
 
 export function handlerById(id: string): FormatHandler | undefined {

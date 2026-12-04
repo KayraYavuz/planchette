@@ -124,3 +124,12 @@ describe('untrusted names from inside dead files', () => {
     }
   });
 });
+
+describe('regressions', () => {
+  it('a 21-byte Lotus file claiming cell IV65536 is refused instead of exhausting memory', async () => {
+    const { lotusWk1 } = await import('../src/formats/lotus-wk1');
+    const bomb = Uint8Array.from([0, 0, 2, 0, 6, 4, 0x0d, 0, 7, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 1, 0, 1, 0, 0, 0]);
+    expect(() => lotusWk1.decode(bomb, {})).toThrow(CorruptFileError);
+    expect(holdPlanchette(bomb).ok).toBe(false);
+  });
+});
